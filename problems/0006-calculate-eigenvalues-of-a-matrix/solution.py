@@ -1,10 +1,6 @@
-import torch
-
-def calculate_eigenvalues(matrix: torch.Tensor) -> torch.Tensor:
-    """
-    Compute eigenvalues of a 2x2 matrix using PyTorch.
-    Input: 2x2 tensor; Output: 1-D tensor with the two eigenvalues in descending order (highest to lowest).
-    """
-    # Your implementation here
-    eigenvalues = torch.linalg.eigvals(matrix.float()).real
-    return torch.sort(eigenvalues, descending=True).values
+import numpy as np
+def calculate_eigenvalues(matrix: list[list[float|int]]) -> list[float]:
+    
+    eigenvalues = np.linalg.eigvals(np.asarray(matrix, dtype=float))
+    return np.sort(eigenvalues)[::-1].tolist()
+    #return eigenvalues
